@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>انبارداری پرو — نسخه هوشمند</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" id="metaThemeColor" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.14);
+  --app-font: 'Vazirmatn', sans-serif;
+  --base-font-size: 16px;
+  --card-radius: 22px;
+  --bg-body: #eef2f9;
+  --bg-card: rgba(255, 255, 255, 0.62);
+  --bg-input: rgba(255, 255, 255, 0.56);
+  --text-main: #0f172a;
+  --text-muted: #526077;
+  --border-color: rgba(255, 255, 255, 0.72);
+  --nav-bg: rgba(255, 255, 255, 0.65);
+  --table-head-bg: rgba(248, 250, 252, 0.7);
+  --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+  --modal-bg: rgba(255, 255, 255, 0.78);
+  --suggest-bg: rgba(255, 255, 255, 0.9);
+  --suggest-hover: rgba(241, 245, 249, 0.85);
+  --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* iOS Liquid Glass Variables */
+  --glass-blur: 18px;
+  --glass-saturate: 185%;
+  --glass-card-alpha: 0.62;
+  --glass-header-alpha: 0.76;
+  --glass-nav-alpha: 0.68;
+  --glass-modal-alpha: 0.80;
+  --glass-input-alpha: 0.54;
+  --glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.88), inset 0 -1px 1px rgba(255, 255, 255, 0.28), 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-orb-1: rgba(99, 102, 241, 0.24);
+  --glass-orb-2: rgba(56, 189, 248, 0.20);
+  --glass-orb-3: rgba(244, 114, 182, 0.14);
+}
+
+/* Mellow & Cool Color Accents */
+[data-accent="indigo"] {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.14);
+  --glass-orb-1: rgba(99, 102, 241, 0.26);
+  --glass-orb-2: rgba(56, 189, 248, 0.22);
+}
+[data-accent="sage"] {
+  --primary: #2f855a;
+  --primary-hover: #276749;
+  --primary-soft: rgba(47, 133, 90, 0.14);
+  --glass-orb-1: rgba(52, 211, 153, 0.24);
+  --glass-orb-2: rgba(163, 230, 53, 0.18);
+}
+[data-accent="ocean"] {
+  --primary: #0e7490;
+  --primary-hover: #155e75;
+  --primary-soft: rgba(14, 116, 144, 0.14);
+  --glass-orb-1: rgba(14, 165, 233, 0.26);
+  --glass-orb-2: rgba(45, 212, 191, 0.20);
+}
+[data-accent="terracotta"] {
+  --primary: #c05621;
+  --primary-hover: #9c4221;
+  --primary-soft: rgba(192, 86, 33, 0.14);
+  --glass-orb-1: rgba(251, 146, 60, 0.24);
+  --glass-orb-2: rgba(251, 191, 36, 0.18);
+}
+[data-accent="plum"] {
+  --primary: #7e22ce;
+  --primary-hover: #6b21a8;
+  --primary-soft: rgba(126, 34, 206, 0.14);
+  --glass-orb-1: rgba(192, 132, 252, 0.26);
+  --glass-orb-2: rgba(244, 114, 182, 0.20);
+}
+[data-accent="slate"] {
+  --primary: #475569;
+  --primary-hover: #334155;
+  --primary-soft: rgba(71, 85, 105, 0.15);
+  --glass-orb-1: rgba(148, 163, 184, 0.26);
+  --glass-orb-2: rgba(203, 213, 225, 0.22);
+}
+
+[data-theme="dark"] {
+  --bg-body: #070b14;
+  --bg-card: rgba(22, 32, 52, var(--glass-card-alpha));
+  --bg-input: rgba(30, 41, 59, var(--glass-input-alpha));
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.14);
+  --nav-bg: rgba(19, 28, 46, var(--glass-nav-alpha));
+  --table-head-bg: rgba(15, 23, 42, 0.65);
+  --shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.55);
+  --modal-bg: rgba(20, 30, 48, var(--glass-modal-alpha));
+  --suggest-bg: rgba(20, 30, 48, 0.90);
+  --suggest-hover: rgba(30, 41, 59, 0.90);
+  --glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.20), inset 0 -1px 1px rgba(255, 255, 255, 0.05), 0 14px 36px -10px rgba(0, 0, 0, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] {
+  --bg-card: rgba(255, 255, 255, var(--glass-card-alpha));
+  --bg-input: rgba(255, 255, 255, var(--glass-input-alpha));
+  --nav-bg: rgba(255, 255, 255, var(--glass-nav-alpha));
+  --modal-bg: rgba(255, 255, 255, var(--glass-modal-alpha));
+}
+
+[data-theme="dark"][data-accent="indigo"] { --primary: #818cf8; --primary-hover: #6366f1; }
+[data-theme="dark"][data-accent="sage"]   { --primary: #68d391; --primary-hover: #48bb78; }
+[data-theme="dark"][data-accent="ocean"]  { --primary: #38bdf8; --primary-hover: #0ea5e9; }
+[data-theme="dark"][data-accent="terracotta"] { --primary: #f6ad55; --primary-hover: #ed8936; }
+[data-theme="dark"][data-accent="plum"]   { --primary: #c084fc; --primary-hover: #a855f7; }
+[data-theme="dark"][data-accent="slate"]  { --primary: #94a3b8; --primary-hover: #cbd5e1; }
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: var(--base-font-size);
+}
+
+body {
+  font-family: var(--app-font);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  padding-bottom: 102px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Ambient iOS Liquid Wallpaper Orbs for real refraction */
+.liquid-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.liquid-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.9;
+  animation: floatOrb 18s ease-in-out infinite alternate;
+  transition: background 0.5s ease;
+}
+.orb-1 {
+  width: 340px;
+  height: 340px;
+  top: -60px;
+  right: -70px;
+  background: radial-gradient(circle, var(--glass-orb-1), transparent 70%);
+}
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: 8%;
+  left: -90px;
+  background: radial-gradient(circle, var(--glass-orb-2), transparent 70%);
+  animation-delay: -6s;
+}
+.orb-3 {
+  width: 260px;
+  height: 260px;
+  top: 42%;
+  right: 18%;
+  background: radial-gradient(circle, var(--glass-orb-3), transparent 70%);
+  animation-delay: -11s;
+}
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-22px, 26px) scale(1.08); }
+  100% { transform: translate(18px, -18px) scale(0.96); }
+}
+
+body.compact-mode .card-custom { padding: 11px 13px; margin-bottom: 10px; }
+body.compact-mode .stat-box { padding: 8px 6px; }
+
+/* iOS Liquid Glass Header */
+.app-header {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--primary) calc(var(--glass-header-alpha) * 100%), transparent),
+    color-mix(in srgb, var(--primary-hover) calc(var(--glass-header-alpha) * 100%), transparent)
+  );
+  backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(var(--glass-saturate));
+  color: #fff;
+  padding: 16px 20px 26px;
+  border-radius: 0 0 28px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: inset 0 -1.5px 1px rgba(255, 255, 255, 0.35), 0 14px 30px -10px rgba(15, 23, 42, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 6px 16px -4px var(--primary-soft);
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+.btn-outline-primary {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+.text-primary { color: var(--primary) !important; }
+.bg-primary { background-color: var(--primary) !important; }
+
+/* iOS Liquid Glass Pill Button */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.30);
+  transform: translateY(-1px) scale(1.03);
+  color: #fff;
+}
+.btn-glass:active { transform: scale(0.95); }
+
+/* Liquid Glass Cards */
+.card-custom {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-radius: var(--card-radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--glass-specular);
+  border: 1px solid var(--glass-edge);
+  position: relative;
+  transition: var(--transition);
+}
+
+.stat-box {
+  background: var(--bg-input);
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.7)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.7)) saturate(var(--glass-saturate));
+  border-radius: 16px;
+  padding: 12px 8px;
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.form-control, .form-select {
+  background-color: var(--bg-input);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  color: var(--text-main);
+  border-color: var(--glass-edge);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: var(--transition);
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem var(--primary-soft), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+.form-control::placeholder { color: var(--text-muted); opacity: 0.78; }
+
+.suggestion-box {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--suggest-bg);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  z-index: 1050;
+  max-height: 230px;
+  overflow-y: auto;
+  box-shadow: var(--glass-specular);
+  display: none;
+}
+.suggestion-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background var(--transition);
+}
+.suggestion-item:hover { background-color: var(--suggest-hover); }
+.suggestion-item:last-child { border-bottom: none; }
+
+.badge-stock {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+.bg-low-stock {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.30);
+}
+.bg-ok-stock {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.30);
+}
+[data-theme="dark"] .bg-ok-stock { color: #4ade80; }
+
+/* Transaction Badge & Icon Styles */
+.tx-badge-in {
+  background-color: rgba(22, 163, 74, 0.16);
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.32);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.tx-badge-out {
+  background-color: rgba(220, 38, 38, 0.16);
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.32);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+[data-theme="dark"] .tx-badge-in { color: #4ade80; }
+[data-theme="dark"] .tx-badge-out { color: #f87171; }
+
+.tx-icon-in {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: rgba(22, 163, 74, 0.16);
+  color: #16a34a;
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tx-icon-out {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: rgba(220, 38, 38, 0.16);
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .tx-icon-in { color: #4ade80; }
+[data-theme="dark"] .tx-icon-out { color: #f87171; }
+
+/* Color Swatch Selector */
+.accent-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+.accent-swatch:hover { transform: scale(1.08); }
+.accent-swatch.active {
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  transform: scale(1.1);
+}
+
+.category-pills {
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.category-pills::-webkit-scrollbar { display: none; }
+
+.category-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  color: var(--text-main);
+  margin-left: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.85rem;
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.category-pill-item:hover { border-color: var(--primary); }
+.category-pill-item.active {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 14px -4px rgba(15, 23, 42, 0.25);
+}
+
+/* iOS 26 Floating Liquid Glass Tab Dock */
+.nav-bottom {
+  position: fixed;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--nav-bg);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-specular);
+  display: flex;
+  justify-content: space-around;
+  padding: 7px 8px;
+  z-index: 999;
+  border-radius: 26px;
+  border: 1px solid var(--glass-edge);
+}
+.nav-item-c {
+  text-align: center;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  font-size: 0.75rem;
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 20px;
+  transition: var(--transition);
+}
+.nav-item-c.active {
+  color: var(--primary);
+  font-weight: 700;
+  background-color: var(--primary-soft);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  transform: scale(1.02);
+}
+.nav-item-c i {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 2px;
+}
+
+.page-section { display: none; animation: fadeIn 0.25s ease; }
+.page-section.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Liquid Glass Modals */
+.modal-backdrop.show {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.modal-content {
+  background-color: var(--modal-bg);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
+  color: var(--text-main);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-specular);
+  border-radius: 26px;
+}
+.modal-header { border-bottom-color: var(--border-color); }
+[data-theme="dark"] .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+
+/* Live Glass Preview Box inside Settings */
+.glass-preview-stage {
+  position: relative;
+  border-radius: 18px;
+  padding: 16px;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--primary), #38bdf8, #f472b6);
+}
+.glass-preview-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-specular);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--text-main);
+}
+
+.print-only { display: none; }
+@media print {
+  body { background: #fff !important; color: #000 !important; padding: 0; margin: 0; font-family: 'Vazirmatn', sans-serif !important; }
+  .no-print, .nav-bottom, .app-header, .modal, .page-section, .toast-container, .liquid-ambient-bg { display: none !important; }
+  #printArea { display: block !important; position: static; width: 100%; padding: 10px; }
+  .invoice-box { border: 2px solid #000; padding: 14px; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; direction: rtl; }
+  th, td { border: 1px solid #000; padding: 6px; text-align: center; font-size: 11px; }
+  th { background-color: #f1f5f9 !important; color: #000 !important; }
+  .print-in { color: #15803d !important; font-weight: 700 !important; background-color: #dcfce7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-out { color: #b91c1c !important; font-weight: 700 !important; background-color: #fee2e2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<div class="liquid-ambient-bg no-print">
+  <div class="liquid-orb orb-1"></div>
+  <div class="liquid-orb orb-2"></div>
+  <div class="liquid-orb orb-3"></div>
+</div>
+
+<header class="app-header no-print">
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex gap-2">
+      <button type="button" class="btn-glass" onclick="toggleTheme()" title="حالت شب / روز">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
+      <button type="button" class="btn-glass" onclick="openSettings()" title="تنظیمات کامل">
+        <i class="bi bi-gear-fill"></i>
+      </button>
+    </div>
+    <div class="text-center">
+      <h5 class="fw-bold m-0" id="headerTitle">انبار من</h5>
+      <small class="opacity-75" id="headerSubTitle">--/--/--</small>
+    </div>
+    <button type="button" class="btn-glass" onclick="openScanner('dashboard')" title="اسکن بارکد">
+      <i class="bi bi-qr-code-scan"></i>
+    </button>
+  </div>
+</header>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 no-print" style="z-index: 1200; margin-bottom: 82px; width: 100%; max-width: 420px;"></div>
+
+<!-- DASHBOARD -->
+<section id="page-dashboard" class="page-section active container pt-3">
+  <div class="card-custom">
+    <div class="row g-2 text-center">
+      <div class="col-4">
+        <div class="stat-box">
+          <div class="h5 text-success fw-bold m-0" id="dashTotalIn">0</div>
+          <small class="text-muted"><i class="bi bi-arrow-down-circle-fill text-success"></i> ورودی کل</small>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-box">
+          <div class="h5 text-primary fw-bold m-0" id="dashStockCount">0</div>
+          <small class="text-muted">موجودی کل</small>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-box">
+          <div class="h5 text-danger fw-bold m-0" id="dashTotalOut">0</div>
+          <small class="text-muted"><i class="bi bi-arrow-up-circle-fill text-danger"></i> خروجی کل</small>
+        </div>
+      </div>
+    </div>
+
+    <div id="lowStockAlertBanner" class="alert alert-warning d-none justify-content-between align-items-center mt-3 mb-0 py-2 px-3 rounded-3 small">
+      <div><i class="bi bi-exclamation-triangle-fill ms-1"></i> <strong id="lowStockCountText">0</strong> کالا به نقطه سفارش رسیده‌اند.</div>
+      <button type="button" class="btn btn-sm btn-warning fw-bold" onclick="showLowStockInProducts()">مشاهده</button>
+    </div>
+  </div>
+
+  <div class="card-custom no-print position-relative">
+    <h6 class="fw-bold mb-3"><i class="bi bi-arrow-left-right text-primary ms-1"></i> ثبت سریع ورود و خروج</h6>
+    <div class="text-center">
+      <img id="scanPreview" class="d-none rounded-3 mb-2 border shadow-sm mx-auto" width="90" height="90" style="object-fit:cover;" alt="تصویر کالا">
+    </div>
+
+    <div class="input-group mb-3 position-relative">
+      <input type="text" class="form-control" id="dashBarcode" placeholder="جستجوی نام یا بارکد کالا..." autocomplete="off" oninput="handleSearchSuggestions(this.value, 'dashSuggestions')">
+      <button type="button" class="btn btn-outline-primary" onclick="openScanner('dashboard')" title="اسکن"><i class="bi bi-qr-code"></i></button>
+      <div id="dashSuggestions" class="suggestion-box"></div>
+    </div>
+
+    <div class="alert alert-info py-2 px-3 small d-none mb-3 rounded-3" id="dashProdInfo"></div>
+
+    <div class="row g-2 mb-2">
+      <div class="col-7">
+        <input type="number" class="form-control" id="dashQty" placeholder="تعداد" value="1" min="0.01" step="any">
+      </div>
+      <div class="col-5">
+        <input type="text" class="form-control" id="dashUnit" placeholder="واحد" readonly tabindex="-1">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <input type="text" class="form-control form-control-sm" id="dashNote" placeholder="توضیحات اختیاری (مثلاً: خرید از شرکت، فروش، مرجوعی...)">
+    </div>
+
+    <div class="row g-2">
+      <div class="col-6">
+        <button type="button" class="btn btn-success w-100 py-2 rounded-3 fw-semibold" onclick="addTransaction('in')">
+          <i class="bi bi-arrow-down-circle-fill ms-1"></i> ثبت ورود (سبز)
+        </button>
+      </div>
+      <div class="col-6">
+        <button type="button" class="btn btn-danger w-100 py-2 rounded-3 fw-semibold" onclick="addTransaction('out')">
+          <i class="bi bi-arrow-up-circle-fill ms-1"></i> ثبت خروج (قرمز)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center px-1 mb-2 flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <h6 class="text-muted fw-bold m-0">تراکنش‌های اخیر</h6>
+      <div class="btn-group btn-group-sm" role="group">
+        <button type="button" class="btn btn-outline-secondary active" id="txFilterAll" onclick="setTxFilter('all')">همه</button>
+        <button type="button" class="btn btn-outline-success" id="txFilterIn" onclick="setTxFilter('in')">ورودی</button>
+        <button type="button" class="btn btn-outline-danger" id="txFilterOut" onclick="setTxFilter('out')">خروجی</button>
+      </div>
+    </div>
+    <div class="d-flex gap-1">
+      <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-2" onclick="exportLogsExcel()" title="اکسل تراکنش‌ها">
+        <i class="bi bi-file-earmark-excel"></i>
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="printDailyLog()">
+        <i class="bi bi-printer ms-1"></i> گزارش امروز
+      </button>
+    </div>
+  </div>
+  <div id="logList"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="page-products" class="page-section container pt-3">
+  <div class="d-flex gap-2 mb-3 no-print">
+    <button type="button" class="btn btn-primary flex-fill py-2 rounded-3 fw-semibold" onclick="openProdModal()">
+      <i class="bi bi-plus-circle ms-1"></i> کالا جدید
+    </button>
+    <button type="button" class="btn btn-outline-secondary py-2 px-3 rounded-3" onclick="openInventoryReport()" title="گزارش موجودی">
+      <i class="bi bi-clipboard-data"></i> گزارش موجودی
+    </button>
+  </div>
+
+  <div class="input-group mb-3">
+    <span class="input-group-text bg-transparent border-end-0" style="border-color: var(--glass-edge); color: var(--text-muted);"><i class="bi bi-search"></i></span>
+    <input type="text" class="form-control border-start-0" placeholder="جستجوی نام، دسته یا بارکد..." id="prodSearch" autocomplete="off" oninput="renderProducts(activeCategory)">
+  </div>
+
+  <div id="categoryTabs" class="category-pills mb-3"></div>
+  <div id="productList"></div>
+</section>
+
+<!-- HAVALE -->
+<section id="page-havale" class="page-section container pt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold m-0 text-danger"><i class="bi bi-box-arrow-up-right ms-1"></i> حواله خروج از انبار</h5>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="openHavaleHistory()">
+        <i class="bi bi-clock-history ms-1"></i> سوابق حواله
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="openScanner('hav')">
+        <i class="bi bi-qr-code-scan ms-1"></i> اسکن
+      </button>
+    </div>
+  </div>
+
+  <div class="card-custom">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="fw-bold m-0">مشخصات حواله و تحویل‌گیرنده</h6>
+      <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25" id="havCodeBadge">شماره: HV-1001</span>
+    </div>
+    <div class="row g-2 mb-2">
+      <div class="col-6"><input type="text" id="havName" class="form-control" placeholder="نام تحویل‌گیرنده *"></div>
+      <div class="col-6"><input type="text" id="havPhone" class="form-control" placeholder="شماره تماس تحویل‌گیرنده"></div>
+    </div>
+    <div class="row g-2 mb-2">
+      <div class="col-6"><input type="text" id="havDest" class="form-control" placeholder="مقصد / پروژه"></div>
+      <div class="col-6"><input type="text" id="havDriver" class="form-control" placeholder="نام راننده / پلاک خودرو"></div>
+    </div>
+    <input type="text" id="havDesc" class="form-control form-control-sm" placeholder="توضیحات تکمیلی حواله (اختیاری)">
+  </div>
+
+  <div class="card-custom position-relative">
+    <h6 class="fw-bold mb-2">اقلام حواله خروجی</h6>
+    <div class="input-group mb-3">
+      <input type="text" class="form-control" id="havProdSearch" placeholder="جستجو و افزودن کالا به حواله..." autocomplete="off" oninput="handleSearchSuggestions(this.value, 'havSuggestions')">
+      <button type="button" class="btn btn-outline-secondary" onclick="clearHavaleForm()" title="پاک کردن فرم"><i class="bi bi-arrow-counterclockwise"></i></button>
+      <div id="havSuggestions" class="suggestion-box"></div>
+    </div>
+
+    <div class="table-responsive rounded-3 border" style="border-color: var(--border-color) !important;">
+      <table class="table table-sm text-center small align-middle mb-0" style="color: var(--text-main)">
+        <thead style="background-color: var(--table-head-bg);">
+          <tr><th>کالا</th><th>موجودی فعلی</th><th>تعداد خروجی</th><th>حذف</th></tr>
+        </thead>
+        <tbody id="havItemsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row g-2">
+    <div class="col-4">
+      <button type="button" class="btn btn-outline-success w-100 py-3 rounded-4 fw-bold" onclick="exportCurrentHavaleExcel()">
+        <i class="bi bi-file-earmark-excel"></i> اکسل
+      </button>
+    </div>
+    <div class="col-8">
+      <button type="button" class="btn btn-danger w-100 py-3 rounded-4 fw-bold shadow-sm" onclick="submitAndPrintHavale()">
+        <i class="bi bi-printer-fill ms-1"></i> ثبت خروج و چاپ حواله
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM DOCK (iOS LIQUID GLASS) -->
+<nav class="nav-bottom no-print">
+  <button type="button" class="nav-item-c active" onclick="switchPage('dashboard')" id="nav-dashboard">
+    <i class="bi bi-speedometer2"></i> داشبورد
+  </button>
+  <button type="button" class="nav-item-c" onclick="switchPage('products')" id="nav-products">
+    <i class="bi bi-box-seam-fill"></i> کالاها
+  </button>
+  <button type="button" class="nav-item-c" onclick="switchPage('havale')" id="nav-havale">
+    <i class="bi bi-receipt-cutoff"></i> حواله خروج
+  </button>
+</nav>
+
+<!-- PRODUCT MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="prodModalTitle">کالا جدید</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="prodEditId">
+        <div class="text-center mb-3">
+          <label class="d-inline-block rounded-circle border cursor-pointer position-relative shadow-sm overflow-hidden" style="width: 84px; height: 84px; background-color: var(--bg-input);">
+            <i class="bi bi-camera fs-2 text-muted position-absolute top-50 start-50 translate-middle"></i>
+            <input type="file" class="d-none" accept="image/*" onchange="handleImageUpload(this)">
+            <img id="newProdImg" class="position-absolute top-0 start-0 w-100 h-100" style="object-fit:cover; display:none;" alt="پیش‌نمایش">
+          </label>
+          <input type="hidden" id="newProdImgBase64">
+        </div>
+
+        <div class="input-group mb-2">
+          <button type="button" class="btn btn-outline-secondary" onclick="openScanner('newProd')"><i class="bi bi-qr-code"></i></button>
+          <input type="text" class="form-control" id="newProdBarcode" placeholder="بارکد یا کد کالا">
+        </div>
+
+        <input type="text" class="form-control mb-2" id="newProdName" placeholder="نام کالا *" list="prodNameList">
+        <datalist id="prodNameList"></datalist>
+
+        <input type="text" class="form-control mb-2" id="newProdCat" placeholder="دسته‌بندی (مثلاً: ابزار، لوله...)" list="catList">
+        <datalist id="catList"></datalist>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="small text-muted mb-1">واحد شمارش</label>
+            <select class="form-select" id="newProdUnit">
+              <option value="عدد">عدد</option><option value="کارتن">کارتن</option><option value="بسته">بسته</option>
+              <option value="کیلوگرم">کیلوگرم</option><option value="لیتر">لیتر</option><option value="متر">متر</option>
+              <option value="حلقه">حلقه</option><option value="شاخه">شاخه</option><option value="جفت">جفت</option>
+              <option value="دستگاه">دستگاه</option><option value="قوطی">قوطی</option><option value="کیسه">کیسه</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="small text-muted mb-1">نقطه سفارش (حداقل)</label>
+            <input type="number" class="form-control" id="newProdMin" value="5" min="0" step="any">
+          </div>
+        </div>
+
+        <div class="mb-3" id="initialStockWrapper">
+          <label class="small text-muted mb-1">موجودی اولیه</label>
+          <input type="number" class="form-control" id="newProdStock" value="0" min="0" step="any">
+        </div>
+
+        <button type="button" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" onclick="saveProduct()">ذخیره کالا</button>
+        <button type="button" class="btn btn-outline-danger w-100 mt-2 rounded-3" id="btnDeleteProd" style="display:none;" onclick="deleteProduct()">
+          <i class="bi bi-trash ms-1"></i> حذف کالا
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT LOG MODAL -->
+<div class="modal fade" id="editLogModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">اصلاح تراکنش</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editLogId">
+        <div class="alert alert-warning small rounded-3">موجودی کالا به صورت خودکار و ایمن اصلاح می‌شود.</div>
+        <div class="mb-3">
+          <label class="small text-muted">نام کالا</label>
+          <input type="text" id="editLogName" class="form-control" readonly disabled>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="small text-muted">نوع تراکنش</label>
+            <select id="editLogType" class="form-select">
+              <option value="in">ورود (سبز)</option>
+              <option value="out">خروج (قرمز)</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="small text-muted">تعداد</label>
+            <input type="number" id="editLogQty" class="form-control" min="0.01" step="any">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="small text-muted">توضیحات</label>
+          <input type="text" id="editLogDesc" class="form-control">
+        </div>
+        <button type="button" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" onclick="saveEditLog()">ثبت اصلاحات</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HAVALE HISTORY MODAL -->
+<div class="modal fade" id="havaleHistoryModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">سوابق حواله‌های خروج ثبت‌شده</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="havaleHistoryBody" style="max-height: 70vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTORY REPORT MODAL -->
+<div class="modal fade" id="inventoryReportModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">گزارش موجودی و گردش انبار</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="small text-muted mb-1">فیلتر بر اساس دسته‌بندی</label>
+          <select class="form-select" id="reportCategoryFilter" onchange="renderReportPreview()">
+            <option value="all">همه دسته‌بندی‌ها</option>
+          </select>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" class="btn btn-success flex-fill rounded-3" onclick="exportInventoryExcel()">
+            <i class="bi bi-file-earmark-excel ms-1"></i> اکسل کامل (موجودی + ورودی/خروجی)
+          </button>
+          <button type="button" class="btn btn-outline-success flex-fill rounded-3" onclick="exportInventoryCSV()">
+            <i class="bi bi-filetype-csv ms-1"></i> خروجی CSV
+          </button>
+          <button type="button" class="btn btn-danger flex-fill rounded-3" onclick="printInventoryReport()">
+            <i class="bi bi-printer ms-1"></i> چاپ / PDF
+          </button>
+        </div>
+        <div class="table-responsive rounded-3 border" style="border-color: var(--border-color) !important;">
+          <table class="table table-sm text-center mb-0" style="color: var(--text-main)">
+            <thead style="background-color: var(--table-head-bg);">
+              <tr><th>کالا</th><th>دسته</th><th>کل ورود</th><th>کل خروج</th><th>موجودی فعلی</th></tr>
+            </thead>
+            <tbody id="inventoryReportBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal fade" id="settingsModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="bi bi-sliders ms-1 text-primary"></i> تنظیمات و شخصی‌سازی</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+
+        <!-- 1. iOS Liquid Glass Controls -->
+        <div class="card-custom mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold text-primary m-0"><i class="bi bi-droplet-half ms-1"></i> تنظیمات لیکوئید گلس (iOS Liquid Glass)</h6>
+            <span class="badge bg-primary bg-opacity-10 text-primary">زنده</span>
+          </div>
+
+          <div class="glass-preview-stage mb-3">
+            <div class="glass-preview-card d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold small">پیش‌نمایش شیشه مایع آیفون</div>
+                <div class="text-muted" style="font-size: 0.75rem;">بازتاب نور و شفافیت پس‌زمینه</div>
+              </div>
+              <i class="bi bi-stars fs-4 text-primary"></i>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="small text-muted">میزان تاری شیشه (Blur)</label>
+              <span class="badge bg-primary" id="glassBlurLabel">18px</span>
+            </div>
+            <input type="range" class="form-range" id="setGlassBlur" min="0" max="36" step="1" value="18" oninput="previewGlass()">
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="small text-muted">شفافیت و واضحی شیشه (Transparency)</label>
+              <span class="badge bg-primary" id="glassClarityLabel">متعادل (38% شفاف)</span>
+            </div>
+            <input type="range" class="form-range" id="setGlassClarity" min="10" max="80" step="2" value="38" oninput="previewGlass()">
+            <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+              <span>مات‌تر (واضح‌تر برای متن)</span>
+              <span>شیشه‌ای‌تر (بسیار شفاف)</span>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="small text-muted">درخشندگی لبه و اشباع رنگ (Specular & Vibrancy)</label>
+              <span class="badge bg-primary" id="glassVibrancyLabel">185%</span>
+            </div>
+            <input type="range" class="form-range" id="setGlassVibrancy" min="100" max="240" step="5" value="185" oninput="previewGlass()">
+          </div>
+        </div>
+
+        <!-- 2. Store Profile -->
+        <div class="card-custom mb-3">
+          <h6 class="fw-bold text-primary mb-3"><i class="bi bi-shop ms-1"></i> مشخصات فروشگاه / انبار</h6>
+          <div class="mb-2">
+            <label class="small text-muted">نام فروشگاه یا انبار</label>
+            <input type="text" id="setStoreName" class="form-control" placeholder="مثلاً: انبار مرکزی پخش">
+          </div>
+          <div class="mb-2">
+            <label class="small text-muted">شعار یا زیرعنوان هدر</label>
+            <input type="text" id="setStoreTagline" class="form-control" placeholder="مثلاً: سیستم مدیریت هوشمند موجودی">
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="small text-muted">شماره تماس</label>
+              <input type="text" id="setStorePhone" class="form-control" placeholder="021-...">
+            </div>
+            <div class="col-6">
+              <label class="small text-muted">نام انباردار / مسئول</label>
+              <input type="text" id="setManagerName" class="form-control" placeholder="نام و نام خانوادگی">
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="small text-muted">آدرس فروشگاه / انبار</label>
+            <textarea id="setStoreAddr" class="form-control" rows="2" placeholder="آدرس جهت درج در بالای فاکتور و حواله"></textarea>
+          </div>
+          <div>
+            <label class="small text-muted">متن پاورقی برگه‌های چاپی</label>
+            <input type="text" id="setPrintFooter" class="form-control" placeholder="مثلاً: از همکاری شما سپاسگزاریم">
+          </div>
+        </div>
+
+        <!-- 3. Visual & Theme Customization -->
+        <div class="card-custom mb-3">
+          <h6 class="fw-bold text-primary mb-3"><i class="bi bi-palette2 ms-1"></i> تنظیمات ظاهری، فونت و تم رنگی</h6>
+
+          <div class="mb-3">
+            <label class="small text-muted d-block mb-2">انتخاب تم رنگی برنامه (تون‌های ملو و جذاب)</label>
+            <div class="d-flex flex-wrap gap-2 align-items-center" id="accentPicker">
+              <button type="button" class="accent-swatch" data-accent-val="indigo" style="background:#4f46e5;" onclick="previewAccent('indigo')" title="نیلی مدرن"><i class="bi bi-check-lg d-none"></i></button>
+              <button type="button" class="accent-swatch" data-accent-val="sage" style="background:#2f855a;" onclick="previewAccent('sage')" title="سبز مریم‌گلی (ملو)"><i class="bi bi-check-lg d-none"></i></button>
+              <button type="button" class="accent-swatch" data-accent-val="ocean" style="background:#0e7490;" onclick="previewAccent('ocean')" title="آبی اقیانوسی آرام"><i class="bi bi-check-lg d-none"></i></button>
+              <button type="button" class="accent-swatch" data-accent-val="terracotta" style="background:#c05621;" onclick="previewAccent('terracotta')" title="سفالی گرم"><i class="bi bi-check-lg d-none"></i></button>
+              <button type="button" class="accent-swatch" data-accent-val="plum" style="background:#7e22ce;" onclick="previewAccent('plum')" title="ارغوانی مخملی"><i class="bi bi-check-lg d-none"></i></button>
+              <button type="button" class="accent-swatch" data-accent-val="slate" style="background:#475569;" onclick="previewAccent('slate')" title="خاکستری سنگی مینیمال"><i class="bi bi-check-lg d-none"></i></button>
+            </div>
+            <small class="text-muted d-block mt-1" id="accentNameLabel">تم فعلی: نیلی مدرن</small>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="small text-muted mb-1">حالت نمایش</label>
+              <select id="setThemeMode" class="form-select" onchange="previewThemeMode(this.value)">
+                <option value="light">روز (روشن)</option>
+                <option value="dark">شب (تیره)</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="small text-muted mb-1">نوع فونت برنامه</label>
+              <select id="setFontFamily" class="form-select" onchange="previewTypography()">
+                <option value="'Vazirmatn', sans-serif">وزیرمتن (مدرن)</option>
+                <option value="'Noto Naskh Arabic', serif">نسخ فارسی (رسمی)</option>
+                <option value="'Lalezar', cursive">لاله‌زار (تیترخوانا)</option>
+                <option value="Tahoma, sans-serif">تاهوما (کلاسیک)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="small text-muted">اندازه فونت (کوچک و بزرگ کردن)</label>
+              <span class="badge bg-primary" id="fontSizeValueLabel">16px (متوسط)</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="stepFontSize(-1)">A-</button>
+              <input type="range" class="form-range flex-grow-1" id="setFontSize" min="13" max="20" step="1" value="16" oninput="previewTypography()">
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="stepFontSize(1)">A+</button>
+            </div>
+          </div>
+
+          <div class="row g-2 align-items-center">
+            <div class="col-6">
+              <label class="small text-muted mb-1">انحنای کارت‌ها</label>
+              <select id="setCardRadius" class="form-select" onchange="previewTypography()">
+                <option value="12px">تخت و زاویه‌دار</option>
+                <option value="22px">شیشه‌ای آیفون (پیش‌فرض)</option>
+                <option value="28px">کاملاً گرد</option>
+              </select>
+            </div>
+            <div class="col-6 pt-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="setCompactMode" onchange="previewTypography()">
+                <label class="form-check-label small" for="setCompactMode">چیدمان فشرده</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Inventory Behavior -->
+        <div class="card-custom mb-3">
+          <h6 class="fw-bold text-primary mb-3"><i class="bi bi-sliders2 ms-1"></i> تنظیمات انبارداری</h6>
+          <div class="mb-2">
+            <label class="small text-muted mb-1">نقطه سفارش پیش‌فرض برای کالاهای جدید</label>
+            <input type="number" id="setDefaultMinStock" class="form-control" min="0" value="5">
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="setConfirmDelete" checked>
+            <label class="form-check-label small" for="setConfirmDelete">دریافت تاییدیه هنگام حذف تراکنش‌ها</label>
+          </div>
+        </div>
+
+        <!-- 5. Backup & Restore -->
+        <div class="card-custom mb-3">
+          <h6 class="fw-bold text-danger mb-3"><i class="bi bi-shield-check ms-1"></i> بکاپ‌گیری و مدیریت اطلاعات</h6>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <button type="button" class="btn btn-outline-primary w-100 rounded-3" onclick="backupData()">
+                <i class="bi bi-download ms-1"></i> دانلود بکاپ کامل
+              </button>
+            </div>
+            <div class="col-6 position-relative">
+              <button type="button" class="btn btn-outline-secondary w-100 rounded-3">
+                <i class="bi bi-upload ms-1"></i> بازگردانی بکاپ
+              </button>
+              <input type="file" class="position-absolute top-0 start-0 w-100 h-100 opacity-0" style="cursor:pointer;" onchange="restoreData(this)" accept=".json">
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-success w-100 rounded-3 mb-2" onclick="exportFullWorkbookExcel()">
+            <i class="bi bi-file-earmark-spreadsheet ms-1"></i> خروجی اکسل جامع (کالاها + تمام ورودی و خروجی‌ها)
+          </button>
+          <button type="button" class="btn btn-danger w-100 rounded-3" onclick="clearAllData()">
+            <i class="bi bi-exclamation-octagon ms-1"></i> حذف کل اطلاعات (ریست کارخانه)
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" onclick="saveSettings()">ذخیره و اعمال تنظیمات</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCAN MODAL -->
+<div class="modal fade" id="scanModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark border-0 overflow-hidden">
+      <div class="modal-body p-0 position-relative" style="height: 360px;">
+        <div id="reader" style="width:100%; height:100%;"></div>
+        <button type="button" class="btn btn-sm btn-light position-absolute top-0 end-0 m-3 z-3 rounded-pill px-3" data-bs-dismiss="modal" onclick="stopScanner()">بستن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT AREA -->
+<div id="printArea" class="print-only">
+  <div class="invoice-box">
+    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-2 border-dark pb-2">
+      <div style="width: 35%"><h4 class="fw-bold m-0" id="printTitle">گزارش انبار</h4></div>
+      <div class="text-center" style="width: 35%"><h5 class="fw-bold m-0" id="printStoreName"></h5><div id="printPhone" class="small mt-1"></div></div>
+      <div class="text-end" style="width: 30%"><div>تاریخ: <span id="printDate"></span></div><div class="small">شماره: <span id="printId"></span></div></div>
+    </div>
+    <div class="mb-3 p-2 border rounded bg-light" id="printInfoBox"></div>
+    <table class="table table-bordered border-dark">
+      <thead id="printThead"></thead>
+      <tbody id="printTbody"></tbody>
+      <tfoot id="printTfoot"></tfoot>
+    </table>
+    <div class="mt-4 row text-center" id="printSignatures">
+      <div class="col-6"><p class="fw-bold" id="printIssuerTitle">مهر و امضا صادرکننده</p></div>
+      <div class="col-6"><p class="fw-bold" id="printSignTitle">امضا تحویل‌گیرنده</p></div>
+    </div>
+    <div class="text-center small mt-3 pt-2 border-top" id="printFooter"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+const STORAGE_KEYS = {
+  products: 'productsDB',
+  logs: 'inventoryLog',
+  havales: 'havaleHistoryDB',
+  settings: 'appSettings'
+};
+
+const ACCENT_META = {
+  indigo: { label: 'نیلی مدرن', hex: '#4f46e5' },
+  sage: { label: 'سبز مریم‌گلی (ملو)', hex: '#2f855a' },
+  ocean: { label: 'آبی اقیانوسی آرام', hex: '#0e7490' },
+  terracotta: { label: 'سفالی گرم', hex: '#c05621' },
+  plum: { label: 'ارغوانی مخملی', hex: '#7e22ce' },
+  slate: { label: 'خاکستری سنگی مینیمال', hex: '#475569' }
+};
+
+const DEFAULT_SETTINGS = {
+  theme: 'light',
+  accent: 'indigo',
+  fontFamily: "'Vazirmatn', sans-serif",
+  fontSize: 16,
+  cardRadius: '22px',
+  compactMode: false,
+  glassBlur: 18,
+  glassClarity: 38,
+  glassVibrancy: 185,
+  storeName: 'فروشگاه من',
+  storeTagline: '',
+  storePhone: '',
+  managerName: '',
+  storeAddr: '',
+  printFooter: '',
+  defaultMinStock: 5,
+  confirmDelete: true
+};
+
+let db = {
+  products: safeParse(localStorage.getItem(STORAGE_KEYS.products), []),
+  logs: safeParse(localStorage.getItem(STORAGE_KEYS.logs), []),
+  havales: safeParse(localStorage.getItem(STORAGE_KEYS.havales), []),
+  settings: { ...DEFAULT_SETTINGS, ...safeParse(localStorage.getItem(STORAGE_KEYS.settings), {}) }
+};
+
+let tempInvoiceItems = [];
+let scanner = null;
+let activeCategory = 'all';
+let lowStockOnly = false;
+let txFilter = 'all';
+
+const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+const settingsModal = new bootstrap.Modal(document.getElementById('settingsModal'));
+const editLogModal = new bootstrap.Modal(document.getElementById('editLogModal'));
+const inventoryReportModal = new bootstrap.Modal(document.getElementById('inventoryReportModal'));
+const havaleHistoryModal = new bootstrap.Modal(document.getElementById('havaleHistoryModal'));
+const scanModalEl = document.getElementById('scanModal');
+const scanModal = new bootstrap.Modal(scanModalEl);
+
+function safeParse(raw, fallback) {
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function normalizeText(str) {
+  return String(str ?? '')
+    .toLowerCase()
+    .replace(/ي/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .trim();
+}
+
+function formatNum(n) {
+  const num = Number(n) || 0;
+  return num.toLocaleString('fa-IR');
+}
+
+function getNow() {
+  const now = new Date();
+  return `${now.toLocaleDateString('fa-IR')} ${now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })}`;
+}
+
+function getNextHavaleNumber() {
+  const nextNum = 1001 + (db.havales?.length || 0);
+  return `HV-${nextNum}`;
+}
+
+function showToast(message, type = 'danger') {
+  const container = document.querySelector('.toast-container');
+  const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const bgClass = type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning text-dark' : type === 'primary' ? 'bg-primary' : 'bg-danger';
+  const html = `
+    <div id="${id}" class="toast align-items-center ${bgClass.includes('text-dark') ? 'bg-warning text-dark' : `${bgClass} text-white`} border-0 shadow-lg" role="alert">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">${escapeHtml(message)}</div>
+        <button type="button" class="btn-close ${bgClass.includes('text-dark') ? '' : 'btn-close-white'} me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>`;
+  container.insertAdjacentHTML('beforeend', html);
+  const el = document.getElementById(id);
+  const toast = new bootstrap.Toast(el, { delay: 3000 });
+  toast.show();
+  el.addEventListener('hidden.bs.toast', () => el.remove());
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(db.products));
+  localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(db.logs));
+  localStorage.setItem(STORAGE_KEYS.havales, JSON.stringify(db.havales));
+  localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(db.settings));
+}
+
+function naturalCompareStrings(a, b) {
+  const tokenize = s => String(s || '').match(/(\d+|\D+)/g) || [];
+  const ax = tokenize(a), bx = tokenize(b);
+  const len = Math.min(ax.length, bx.length);
+  for (let i = 0; i < len; i++) {
+    const an = Number(ax[i]), bn = Number(bx[i]);
+    if (!Number.isNaN(an) && !Number.isNaN(bn)) {
+      if (an !== bn) return an - bn;
+    } else {
+      const cmp = ax[i].localeCompare(bx[i], 'fa');
+      if (cmp !== 0) return cmp;
+    }
+  }
+  return ax.length - bx.length;
+}
+
+function switchPage(page) {
+  document.querySelectorAll('.page-section, .nav-item-c').forEach(el => el.classList.remove('active'));
+  document.getElementById(`page-${page}`)?.classList.add('active');
+  document.getElementById(`nav-${page}`)?.classList.add('active');
+  if (page === 'havale') {
+    document.getElementById('havCodeBadge').innerText = `شماره: ${getNextHavaleNumber()}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- APPEARANCE & LIQUID GLASS SETTINGS ---
+function applyAppearance(cfg = db.settings) {
+  const mode = cfg.theme === 'dark' ? 'dark' : 'light';
+  const accent = ACCENT_META[cfg.accent] ? cfg.accent : 'indigo';
+  const fontSize = Math.min(20, Math.max(13, Number(cfg.fontSize) || 16));
+  const fontFamily = cfg.fontFamily || "'Vazirmatn', sans-serif";
+  const cardRadius = cfg.cardRadius || '22px';
+
+  const blur = Math.min(36, Math.max(0, Number(cfg.glassBlur ?? 18)));
+  const clarity = Math.min(80, Math.max(10, Number(cfg.glassClarity ?? 38)));
+  const vibrancy = Math.min(240, Math.max(100, Number(cfg.glassVibrancy ?? 185)));
+
+  // Convert clarity (10%..80% transparent) to alpha (0.90..0.20 opaque)
+  const cardAlpha = +(1 - clarity / 100).toFixed(2);
+  const headerAlpha = +Math.min(0.95, cardAlpha + 0.14).toFixed(2);
+  const navAlpha = +Math.min(0.92, cardAlpha + 0.08).toFixed(2);
+  const modalAlpha = +Math.min(0.96, cardAlpha + 0.18).toFixed(2);
+  const inputAlpha = +Math.max(0.18, cardAlpha - 0.08).toFixed(2);
+
+  const root = document.documentElement;
+  root.setAttribute('data-theme', mode);
+  root.setAttribute('data-accent', accent);
+  root.style.setProperty('--base-font-size', `${fontSize}px`);
+  root.style.setProperty('--app-font', fontFamily);
+  root.style.setProperty('--card-radius', cardRadius);
+
+  root.style.setProperty('--glass-blur', `${blur}px`);
+  root.style.setProperty('--glass-saturate', `${vibrancy}%`);
+  root.style.setProperty('--glass-card-alpha', cardAlpha);
+  root.style.setProperty('--glass-header-alpha', headerAlpha);
+  root.style.setProperty('--glass-nav-alpha', navAlpha);
+  root.style.setProperty('--glass-modal-alpha', modalAlpha);
+  root.style.setProperty('--glass-input-alpha', inputAlpha);
+
+  document.body.classList.toggle('compact-mode', Boolean(cfg.compactMode));
+
+  const icon = document.getElementById('themeIcon');
+  const metaColor = document.getElementById('metaThemeColor');
+  if (mode === 'dark') {
+    icon.classList.replace('bi-moon-stars-fill', 'bi-sun-fill');
+    metaColor.setAttribute('content', '#070b14');
+  } else {
+    icon.classList.replace('bi-sun-fill', 'bi-moon-stars-fill');
+    metaColor.setAttribute('content', ACCENT_META[accent].hex);
+  }
+}
+
+function toggleTheme() {
+  db.settings.theme = db.settings.theme === 'light' ? 'dark' : 'light';
+  saveData();
+  applyAppearance();
+}
+
+function updateHeaderInfo() {
+  document.getElementById('headerTitle').innerText = db.settings.storeName || 'انبار من';
+  const today = new Date().toLocaleDateString('fa-IR');
+  document.getElementById('headerSubTitle').innerText = db.settings.storeTagline
+    ? `${db.settings.storeTagline} • ${today}`
+    : today;
+}
+
+function updateAccentSwatches(selectedAccent) {
+  document.querySelectorAll('#accentPicker .accent-swatch').forEach(btn => {
+    const val = btn.getAttribute('data-accent-val');
+    const isSelected = val === selectedAccent;
+    btn.classList.toggle('active', isSelected);
+    btn.querySelector('i')?.classList.toggle('d-none', !isSelected);
+  });
+  document.getElementById('accentNameLabel').innerText = `تم فعلی: ${ACCENT_META[selectedAccent]?.label || 'نیلی مدرن'}`;
+}
+
+function getFormAppearancePreview() {
+  const activeSwatch = document.querySelector('#accentPicker .accent-swatch.active');
+  return {
+    theme: document.getElementById('setThemeMode').value,
+    accent: activeSwatch ? activeSwatch.getAttribute('data-accent-val') : db.settings.accent,
+    fontFamily: document.getElementById('setFontFamily').value,
+    fontSize: Number(document.getElementById('setFontSize').value) || 16,
+    cardRadius: document.getElementById('setCardRadius').value,
+    compactMode: document.getElementById('setCompactMode').checked,
+    glassBlur: Number(document.getElementById('setGlassBlur').value),
+    glassClarity: Number(document.getElementById('setGlassClarity').value),
+    glassVibrancy: Number(document.getElementById('setGlassVibrancy').value)
+  };
+}
+
+function previewGlass() {
+  const preview = getFormAppearancePreview();
+  document.getElementById('glassBlurLabel').innerText = `${preview.glassBlur}px`;
+  const clarityDesc = preview.glassClarity <= 24 ? 'مات و واضح' : preview.glassClarity >= 56 ? 'فوق‌شفاف' : 'متعادل';
+  document.getElementById('glassClarityLabel').innerText = `${clarityDesc} (${preview.glassClarity}% شفاف)`;
+  document.getElementById('glassVibrancyLabel').innerText = `${preview.glassVibrancy}%`;
+  applyAppearance(preview);
+}
+
+function previewAccent(accentKey) {
+  updateAccentSwatches(accentKey);
+  applyAppearance({ ...getFormAppearancePreview(), accent: accentKey });
+}
+
+function previewThemeMode(mode) {
+  applyAppearance({ ...getFormAppearancePreview(), theme: mode });
+}
+
+function stepFontSize(delta) {
+  const slider = document.getElementById('setFontSize');
+  const next = Math.min(20, Math.max(13, Number(slider.value) + delta));
+  slider.value = next;
+  previewTypography();
+}
+
+function previewTypography() {
+  const preview = getFormAppearancePreview();
+  const sizeDesc = preview.fontSize <= 14 ? 'کوچک' : preview.fontSize >= 18 ? 'بزرگ' : 'متوسط';
+  document.getElementById('fontSizeValueLabel').innerText = `${preview.fontSize}px (${sizeDesc})`;
+  applyAppearance(preview);
+}
+
+function openSettings() {
+  document.getElementById('setStoreName').value = db.settings.storeName || '';
+  document.getElementById('setStoreTagline').value = db.settings.storeTagline || '';
+  document.getElementById('setStorePhone').value = db.settings.storePhone || '';
+  document.getElementById('setManagerName').value = db.settings.managerName || '';
+  document.getElementById('setStoreAddr').value = db.settings.storeAddr || '';
+  document.getElementById('setPrintFooter').value = db.settings.printFooter || '';
+
+  document.getElementById('setThemeMode').value = db.settings.theme || 'light';
+  document.getElementById('setFontFamily').value = db.settings.fontFamily || "'Vazirmatn', sans-serif";
+  document.getElementById('setFontSize').value = db.settings.fontSize || 16;
+  document.getElementById('setCardRadius').value = db.settings.cardRadius || '22px';
+  document.getElementById('setCompactMode').checked = Boolean(db.settings.compactMode);
+
+  document.getElementById('setGlassBlur').value = db.settings.glassBlur ?? 18;
+  document.getElementById('setGlassClarity').value = db.settings.glassClarity ?? 38;
+  document.getElementById('setGlassVibrancy').value = db.settings.glassVibrancy ?? 185;
+
+  document.getElementById('setDefaultMinStock').value = db.settings.defaultMinStock ?? 5;
+  document.getElementById('setConfirmDelete').checked = db.settings.confirmDelete !== false;
+
+  updateAccentSwatches(db.settings.accent || 'indigo');
+  previewGlass();
+  previewTypography();
+  settingsModal.show();
+}
+
+function saveSettings() {
+  const visual = getFormAppearancePreview();
+  db.settings = {
+    ...db.settings,
+    ...visual,
+    storeName: document.getElementById('setStoreName').value.trim() || 'انبار من',
+    storeTagline: document.getElementById('setStoreTagline').value.trim(),
+    storePhone: document.getElementById('setStorePhone').value.trim(),
+    managerName: document.getElementById('setManagerName').value.trim(),
+    storeAddr: document.getElementById('setStoreAddr').value.trim(),
+    printFooter: document.getElementById('setPrintFooter').value.trim(),
+    defaultMinStock: Math.max(0, Number(document.getElementById('setDefaultMinStock').value) || 0),
+    confirmDelete: document.getElementById('setConfirmDelete').checked
+  };
+  saveData();
+  applyAppearance();
+  updateHeaderInfo();
+  settingsModal.hide();
+  showToast('تمام تنظیمات و ظاهر لیکوئید گلس ذخیره شدند.', 'success');
+}
+
+// --- SEARCH & SUGGESTIONS ---
+function findProductByQuery(query) {
+  const q = normalizeText(query);
+  if (!q) return null;
+  return db.products.find(p => normalizeText(p.barcode) === q || normalizeText(p.name) === q) || null;
+}
+
+function handleSearchSuggestions(val, boxId) {
+  const box = document.getElementById(boxId);
+  const q = normalizeText(val);
+  if (!q) {
+    box.style.display = 'none';
+    if (boxId === 'dashSuggestions') findProductForDash('');
+    return;
+  }
+
+  if (boxId === 'dashSuggestions') {
+    findProductForDash(val);
+  }
+
+  const matches = db.products
+    .filter(p => normalizeText(p.name).includes(q) || normalizeText(p.barcode).includes(q) || normalizeText(p.category).includes(q))
+    .slice(0, 8);
+
+  if (!matches.length) {
+    box.style.display = 'none';
+    return;
+  }
+
+  box.innerHTML = matches.map(p => `
+    <div class="suggestion-item" onclick="selectSuggestion('${escapeHtml(p.barcode)}', '${boxId}')">
+      <div>
+        <div class="fw-semibold">${escapeHtml(p.name)}</div>
+        <small class="text-muted">${escapeHtml(p.barcode)} ${p.category ? `• ${escapeHtml(p.category)}` : ''}</small>
+      </div>
+      <span class="badge-stock ${Number(p.stock) <= Number(p.minStock || 0) ? 'bg-low-stock' : 'bg-ok-stock'}">
+        ${formatNum(p.stock)} ${escapeHtml(p.unit)}
+      </span>
+    </div>
+  `).join('');
+  box.style.display = 'block';
+}
+
+function selectSuggestion(barcode, boxId) {
+  document.getElementById(boxId).style.display = 'none';
+  if (boxId === 'dashSuggestions') {
+    document.getElementById('dashBarcode').value = barcode;
+    findProductForDash(barcode);
+  } else if (boxId === 'havSuggestions') {
+    selectHavaleItem(barcode);
+  }
+}
+
+// --- CATEGORIES & PRODUCTS ---
+function renderCategoryTabs() {
+  const tabContainer = document.getElementById('categoryTabs');
+  const categories = [...new Set(db.products.map(p => (p.category || '').trim()).filter(Boolean))]
+    .sort(naturalCompareStrings);
+
+  let html = `
+    <div class="category-pill-item ${!lowStockOnly && activeCategory === 'all' ? 'active' : ''}" onclick="filterProducts('all', this, false)">
+      <i class="bi bi-boxes"></i> همه کالاها
+    </div>
+    <div class="category-pill-item ${lowStockOnly ? 'active' : ''}" onclick="filterProducts(activeCategory, this, true)">
+      <i class="bi bi-exclamation-circle"></i> کم‌موجودی
+    </div>`;
+
+  categories.forEach(cat => {
+    const isActive = !lowStockOnly && activeCategory === cat;
+    html += `
+      <div class="category-pill-item ${isActive ? 'active' : ''}" onclick="filterProducts('${escapeHtml(cat)}', this, false)">
+        <i class="bi bi-tag"></i> ${escapeHtml(cat)}
+      </div>`;
+  });
+
+  tabContainer.innerHTML = html;
+  if (activeCategory !== 'all' && !categories.includes(activeCategory)) {
+    activeCategory = 'all';
+  }
+}
+
+function filterProducts(category, el, onlyLow = false) {
+  activeCategory = category;
+  lowStockOnly = onlyLow;
+  renderCategoryTabs();
+  renderProducts(activeCategory);
+}
+
+function showLowStockInProducts() {
+  lowStockOnly = true;
+  activeCategory = 'all';
+  switchPage('products');
+  renderCategoryTabs();
+  renderProducts('all');
+}
+
+function renderProducts(category = activeCategory) {
+  const listContainer = document.getElementById('productList');
+  const q = normalizeText(document.getElementById('prodSearch').value);
+
+  const filtered = db.products
+    .filter(p => {
+      const matchSearch = !q ||
+        normalizeText(p.name).includes(q) ||
+        normalizeText(p.barcode).includes(q) ||
+        normalizeText(p.category).includes(q);
+      const matchCat = category === 'all' || (p.category || '').trim() === category;
+      const matchLow = !lowStockOnly || Number(p.stock) <= Number(p.minStock || 0);
+      return matchSearch && matchCat && matchLow;
+    })
+    .sort((a, b) => naturalCompareStrings(a.name, b.name));
+
+  if (!filtered.length) {
+    listContainer.innerHTML = `<div class="alert alert-info text-center rounded-4 mt-2">هیچ کالایی با این فیلتر یافت نشد.</div>`;
+    return;
+  }
+
+  listContainer.innerHTML = filtered.map(p => {
+    const isLow = Number(p.stock) <= Number(p.minStock || 0);
+    const imgHtml = p.img
+      ? `<img src="${p.img}" class="rounded-3 ms-3 border" width="54" height="54" style="object-fit:cover;" alt="${escapeHtml(p.name)}">`
+      : `<div class="ms-3 rounded-3 border d-flex align-items-center justify-content-center text-muted" style="width:54px;height:54px;background:var(--bg-input)"><i class="bi bi-box fs-4"></i></div>`;
+
+    return `
+      <div class="card-custom p-3 d-flex align-items-center">
+        ${imgHtml}
+        <div class="flex-grow-1 overflow-hidden">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="fw-bold text-truncate">${escapeHtml(p.name)}</span>
+            ${p.category ? `<span class="badge rounded-pill" style="background:var(--bg-input);color:var(--text-muted);border:1px solid var(--glass-edge)">${escapeHtml(p.category)}</span>` : ''}
+          </div>
+          <div class="small text-muted mt-1">کد/بارکد: ${escapeHtml(p.barcode)}</div>
+          <div class="mt-2 d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge-stock ${isLow ? 'bg-low-stock' : 'bg-ok-stock'}">
+              موجودی: ${formatNum(p.stock)} ${escapeHtml(p.unit)}
+            </span>
+            <small class="text-muted">نقطه سفارش: ${formatNum(p.minStock ?? 5)}</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-3 ms-2" onclick="openProdModal(${p.id})" title="ویرایش">
+          <i class="bi bi-pencil-square"></i>
+        </button>
+      </div>`;
+  }).join('');
+}
+
+function populateDatalist() {
+  const cats = [...new Set(db.products.map(p => (p.category || '').trim()).filter(Boolean))].sort(naturalCompareStrings);
+  document.getElementById('catList').innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">`).join('');
+
+  const names = [...new Set(db.products.map(p => (p.name || '').trim()).filter(Boolean))].sort(naturalCompareStrings);
+  document.getElementById('prodNameList').innerHTML = names.map(n => `<option value="${escapeHtml(n)}">`).join('');
+
+  const reportFilter = document.getElementById('reportCategoryFilter');
+  const prevVal = reportFilter.value || 'all';
+  reportFilter.innerHTML = `<option value="all">همه دسته‌بندی‌ها</option>` + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  reportFilter.value = [...reportFilter.options].some(o => o.value === prevVal) ? prevVal : 'all';
+}
+
+function openProdModal(editId = null) {
+  document.getElementById('prodEditId').value = '';
+  document.getElementById('newProdName').value = '';
+  document.getElementById('newProdBarcode').value = '';
+  document.getElementById('newProdCat').value = '';
+  document.getElementById('newProdUnit').value = 'عدد';
+  document.getElementById('newProdMin').value = db.settings.defaultMinStock ?? 5;
+  document.getElementById('newProdStock').value = 0;
+  document.getElementById('newProdImgBase64').value = '';
+  document.getElementById('newProdImg').style.display = 'none';
+  document.getElementById('newProdImg').src = '';
+  document.getElementById('btnDeleteProd').style.display = 'none';
+  document.getElementById('initialStockWrapper').style.display = 'block';
+
+  if (editId !== null) {
+    const p = db.products.find(x => x.id === editId);
+    if (!p) return;
+    document.getElementById('prodModalTitle').innerText = 'ویرایش کالا';
+    document.getElementById('prodEditId').value = p.id;
+    document.getElementById('newProdName').value = p.name;
+    document.getElementById('newProdBarcode').value = p.barcode;
+    document.getElementById('newProdCat').value = p.category || '';
+    document.getElementById('newProdUnit').value = p.unit || 'عدد';
+    document.getElementById('newProdMin').value = p.minStock ?? 5;
+    document.getElementById('initialStockWrapper').style.display = 'none';
+    document.getElementById('btnDeleteProd').style.display = 'block';
+    if (p.img) {
+      document.getElementById('newProdImgBase64').value = p.img;
+      document.getElementById('newProdImg').src = p.img;
+      document.getElementById('newProdImg').style.display = 'block';
+    }
+  } else {
+    document.getElementById('prodModalTitle').innerText = 'کالا جدید';
+  }
+  productModal.show();
+}
+
+function saveProduct() {
+  const editId = document.getElementById('prodEditId').value;
+  const name = document.getElementById('newProdName').value.trim();
+  const barcode = document.getElementById('newProdBarcode').value.trim() || `BC-${Date.now().toString().slice(-6)}`;
+  const category = document.getElementById('newProdCat').value.trim();
+  const unit = document.getElementById('newProdUnit').value;
+  const minStock = Math.max(0, Number(document.getElementById('newProdMin').value) || 0);
+  const img = document.getElementById('newProdImgBase64').value;
+
+  if (!name) {
+    showToast('وارد کردن نام کالا الزامی است.', 'danger');
+    return;
+  }
+
+  if (editId) {
+    const idx = db.products.findIndex(p => String(p.id) === String(editId));
+    if (idx === -1) return;
+    const oldName = db.products[idx].name;
+    db.products[idx] = {
+      ...db.products[idx],
+      name,
+      barcode,
+      category,
+      unit,
+      minStock,
+      img: img || db.products[idx].img || ''
+    };
+    if (oldName !== name) {
+      db.logs.forEach(l => { if (l.name === oldName) l.name = name; });
+    }
+    showToast('تغییرات کالا ذخیره شد.', 'success');
+  } else {
+    const stock = Math.max(0, Number(document.getElementById('newProdStock').value) || 0);
+    const prod = {
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      barcode,
+      name,
+      category,
+      unit,
+      minStock,
+      stock,
+      img
+    };
+    db.products.push(prod);
+    if (stock > 0) {
+      db.logs.push({
+        id: Date.now() + 1,
+        productId: prod.id,
+        barcode: prod.barcode,
+        name,
+        type: 'in',
+        qty: stock,
+        date: getNow(),
+        desc: 'موجودی اولیه'
+      });
+    }
+    showToast('کالای جدید اضافه شد.', 'success');
+  }
+
+  saveData();
+  productModal.hide();
+  refreshAllViews();
+}
+
+function deleteProduct() {
+  const editId = document.getElementById('prodEditId').value;
+  const p = db.products.find(x => String(x.id) === String(editId));
+  if (!p) return;
+  if (confirm(`کالای «${p.name}» حذف شود؟`)) {
+    db.products = db.products.filter(x => String(x.id) !== String(editId));
+    saveData();
+    productModal.hide();
+    refreshAllViews();
+    showToast('کالا حذف شد.', 'success');
+  }
+}
+
+// --- TRANSACTIONS & DASHBOARD ---
+function setTxFilter(filter) {
+  txFilter = filter;
+  document.getElementById('txFilterAll').classList.toggle('active', filter === 'all');
+  document.getElementById('txFilterIn').classList.toggle('active', filter === 'in');
+  document.getElementById('txFilterOut').classList.toggle('active', filter === 'out');
+  renderLogs();
+}
+
+function findProductForDash(val) {
+  const p = findProductByQuery(val);
+  const img = document.getElementById('scanPreview');
+  const info = document.getElementById('dashProdInfo');
+  const unitInput = document.getElementById('dashUnit');
+
+  if (p) {
+    unitInput.value = p.unit;
+    if (p.img) {
+      img.src = p.img;
+      img.classList.remove('d-none');
+    } else {
+      img.classList.add('d-none');
+    }
+    info.innerHTML = `کالا: <strong>${escapeHtml(p.name)}</strong> | موجودی فعلی: <span class="badge bg-primary">${formatNum(p.stock)} ${escapeHtml(p.unit)}</span>`;
+    info.classList.remove('d-none');
+  } else {
+    unitInput.value = '';
+    img.classList.add('d-none');
+    info.classList.add('d-none');
+  }
+}
+
+function addTransaction(type) {
+  const query = document.getElementById('dashBarcode').value.trim();
+  const qty = Number(document.getElementById('dashQty').value);
+  const note = document.getElementById('dashNote').value.trim();
+  const idx = db.products.findIndex(x => normalizeText(x.barcode) === normalizeText(query) || normalizeText(x.name) === normalizeText(query));
+
+  if (idx === -1) {
+    showToast('کالا یافت نشد. از لیست پیشنهادها انتخاب کنید یا بارکد را بررسی کنید.', 'danger');
+    return;
+  }
+  if (!qty || qty <= 0) {
+    showToast('تعداد باید بزرگ‌تر از صفر باشد.', 'danger');
+    return;
+  }
+
+  const prod = db.products[idx];
+  if (type === 'out' && Number(prod.stock) < qty) {
+    showToast(`موجودی کافی نیست! موجودی فعلی: ${formatNum(prod.stock)} ${prod.unit}`, 'danger');
+    return;
+  }
+
+  prod.stock = type === 'in' ? Number(prod.stock) + qty : Number(prod.stock) - qty;
+  db.logs.push({
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    productId: prod.id,
+    barcode: prod.barcode,
+    name: prod.name,
+    type,
+    qty,
+    date: getNow(),
+    desc: note || (type === 'in' ? 'ورود به انبار' : 'خروج از انبار')
+  });
+
+  saveData();
+  refreshAllViews();
+  document.getElementById('dashBarcode').value = '';
+  document.getElementById('dashQty').value = 1;
+  document.getElementById('dashUnit').value = '';
+  document.getElementById('dashNote').value = '';
+  document.getElementById('dashProdInfo').classList.add('d-none');
+  document.getElementById('scanPreview').classList.add('d-none');
+  showToast(`${type === 'in' ? 'ورود کالا با موفقیت ثبت شد.' : 'خروج کالا با موفقیت ثبت شد.'}`, type === 'in' ? 'success' : 'danger');
+}
+
+function renderDashboardStatsAndLowStock() {
+  let tIn = 0, tOut = 0, stockSum = 0, lowCount = 0;
+  db.products.forEach(p => {
+    stockSum += Number(p.stock) || 0;
+    if (Number(p.stock) <= Number(p.minStock ?? 5)) lowCount++;
+  });
+  db.logs.forEach(l => {
+    if (l.type === 'in') tIn += Number(l.qty) || 0;
+    else tOut += Number(l.qty) || 0;
+  });
+
+  document.getElementById('dashTotalIn').innerText = formatNum(tIn);
+  document.getElementById('dashTotalOut').innerText = formatNum(tOut);
+  document.getElementById('dashStockCount').innerText = formatNum(stockSum);
+
+  const banner = document.getElementById('lowStockAlertBanner');
+  if (lowCount > 0) {
+    document.getElementById('lowStockCountText').innerText = formatNum(lowCount);
+    banner.classList.remove('d-none');
+    banner.classList.add('d-flex');
+  } else {
+    banner.classList.add('d-none');
+    banner.classList.remove('d-flex');
+  }
+}
+
+function renderLogs() {
+  const list = document.getElementById('logList');
+  const filteredLogs = db.logs
+    .filter(l => txFilter === 'all' || l.type === txFilter)
+    .slice()
+    .reverse()
+    .slice(0, 30);
+
+  if (!filteredLogs.length) {
+    list.innerHTML = `<div class="card-custom text-center text-muted py-4">تراکنشی در این بخش وجود ندارد.</div>`;
+    return;
+  }
+
+  list.innerHTML = filteredLogs.map(l => {
+    const isIn = l.type === 'in';
+    const prod = db.products.find(p => p.id === l.productId || p.name === l.name);
+    const unit = prod?.unit || 'عدد';
+
+    return `
+      <div class="card-custom p-3 d-flex align-items-center justify-content-between" style="border-right: 4px solid ${isIn ? '#16a34a' : '#dc2626'};">
+        <div class="d-flex align-items-center overflow-hidden">
+          <div class="ms-3 ${isIn ? 'tx-icon-in' : 'tx-icon-out'}">
+            <i class="bi ${isIn ? 'bi-box-arrow-in-down' : 'bi-box-arrow-up'} fs-4"></i>
+          </div>
+          <div class="overflow-hidden">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span class="fw-bold text-truncate">${escapeHtml(l.name)}</span>
+              <span class="${isIn ? 'tx-badge-in' : 'tx-badge-out'}">
+                <i class="bi ${isIn ? 'bi-arrow-down-short' : 'bi-arrow-up-short'}"></i>${isIn ? 'ورود' : 'خروج'}
+              </span>
+            </div>
+            <div class="small text-muted mt-1">${escapeHtml(l.date)}${l.desc ? ` • ${escapeHtml(l.desc)}` : ''}</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-1 flex-shrink-0">
+          <span class="fw-bold px-2 ${isIn ? 'text-success' : 'text-danger'}" dir="ltr">
+            ${isIn ? '+' : '-'}${formatNum(l.qty)} ${escapeHtml(unit)}
+          </span>
+          <button type="button" class="btn btn-sm btn-outline-secondary border-0" onclick="openEditLog(${l.id})" title="ویرایش"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="delLog(${l.id})" title="حذف"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openEditLog(id) {
+  const l = db.logs.find(x => x.id === id);
+  if (!l) return;
+  document.getElementById('editLogId').value = l.id;
+  document.getElementById('editLogName').value = l.name;
+  document.getElementById('editLogType').value = l.type;
+  document.getElementById('editLogQty').value = l.qty;
+  document.getElementById('editLogDesc').value = l.desc || '';
+  editLogModal.show();
+}
+
+function saveEditLog() {
+  const id = Number(document.getElementById('editLogId').value);
+  const l = db.logs.find(x => x.id === id);
+  if (!l) return;
+
+  const newQty = Number(document.getElementById('editLogQty').value);
+  const newType = document.getElementById('editLogType').value;
+  const newDesc = document.getElementById('editLogDesc').value.trim();
+
+  if (!newQty || newQty <= 0) {
+    showToast('تعداد نامعتبر است.', 'danger');
+    return;
+  }
+
+  const p = db.products.find(x => x.id === l.productId || x.name === l.name);
+  if (p) {
+    const revertedStock = l.type === 'in' ? Number(p.stock) - Number(l.qty) : Number(p.stock) + Number(l.qty);
+    const updatedStock = newType === 'in' ? revertedStock + newQty : revertedStock - newQty;
+    if (updatedStock < 0) {
+      showToast('اصلاح تراکنش باعث منفی شدن موجودی می‌شود!', 'danger');
+      return;
+    }
+    p.stock = updatedStock;
+  }
+
+  l.qty = newQty;
+  l.type = newType;
+  l.desc = newDesc;
+  saveData();
+  editLogModal.hide();
+  refreshAllViews();
+  showToast('تراکنش اصلاح شد.', 'success');
+}
+
+function delLog(id) {
+  const l = db.logs.find(x => x.id === id);
+  if (!l) return;
+  if (db.settings.confirmDelete !== false && !confirm('این تراکنش حذف شود؟ موجودی کالا اصلاح خواهد شد.')) return;
+
+  const p = db.products.find(x => x.id === l.productId || x.name === l.name);
+  if (p) {
+    const updatedStock = l.type === 'in' ? Number(p.stock) - Number(l.qty) : Number(p.stock) + Number(l.qty);
+    if (updatedStock < 0) {
+      showToast('حذف این تراکنش باعث منفی شدن موجودی کالا می‌شود!', 'danger');
+      return;
+    }
+    p.stock = updatedStock;
+  }
+
+  db.logs = db.logs.filter(x => x.id !== id);
+  saveData();
+  refreshAllViews();
+  showToast('تراکنش حذف شد.', 'success');
+}
+
+// --- REPORTS & CLEAR INPUT/OUTPUT EXPORTS ---
+function getProductTotals(prod) {
+  let totalIn = 0, totalOut = 0;
+  db.logs.forEach(l => {
+    if (l.productId === prod.id || l.name === prod.name) {
+      if (l.type === 'in') totalIn += Number(l.qty) || 0;
+      else totalOut += Number(l.qty) || 0;
+    }
+  });
+  return { totalIn, totalOut };
+}
+
+function printDailyLog() {
+  const today = new Date().toLocaleDateString('fa-IR');
+  const dailyLogs = db.logs.filter(l => String(l.date || '').startsWith(today));
+  if (!dailyLogs.length) {
+    showToast('هیچ تراکنشی برای امروز ثبت نشده است.', 'primary');
+    return;
+  }
+
+  document.getElementById('printTitle').innerText = 'گزارش ورود و خروج امروز';
+  document.getElementById('printStoreName').innerText = db.settings.storeName || '';
+  document.getElementById('printPhone').innerText = db.settings.storePhone || '';
+  document.getElementById('printDate').innerText = today;
+  document.getElementById('printId').innerText = `DAY-${Date.now().toString().slice(-5)}`;
+  document.getElementById('printFooter').innerText = db.settings.printFooter || db.settings.storeAddr || '';
+  document.getElementById('printInfoBox').innerHTML = `<div class="text-center fw-semibold">گزارش تفکیکی ورودی‌ها و خروجی‌های انبار در تاریخ ${escapeHtml(today)}</div>`;
+
+  document.getElementById('printThead').innerHTML = `
+    <tr><th>#</th><th>زمان</th><th>نوع عملیات</th><th>کد کالا</th><th>نام کالا</th><th>تعداد ورود</th><th>تعداد خروج</th><th>واحد</th><th>توضیحات</th></tr>`;
+
+  let totalIn = 0, totalOut = 0;
+  document.getElementById('printTbody').innerHTML = dailyLogs.map((l, i) => {
+    const isIn = l.type === 'in';
+    const qty = Number(l.qty) || 0;
+    if (isIn) totalIn += qty; else totalOut += qty;
+    const prod = db.products.find(p => p.id === l.productId || p.name === l.name);
+    const unit = prod?.unit || 'عدد';
+    const barcode = l.barcode || prod?.barcode || '-';
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(l.date)}</td>
+        <td class="${isIn ? 'print-in' : 'print-out'}">${isIn ? 'ورود (+)' : 'خروج (-)'}</td>
+        <td>${escapeHtml(barcode)}</td>
+        <td>${escapeHtml(l.name)}</td>
+        <td class="${isIn ? 'print-in' : ''}">${isIn ? formatNum(qty) : '—'}</td>
+        <td class="${!isIn ? 'print-out' : ''}">${!isIn ? formatNum(qty) : '—'}</td>
+        <td>${escapeHtml(unit)}</td>
+        <td>${escapeHtml(l.desc || '')}</td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('printTfoot').innerHTML = `
+    <tr>
+      <td colspan="5" class="text-end fw-bold">جمع کل امروز:</td>
+      <td class="print-in">${formatNum(totalIn)}</td>
+      <td class="print-out">${formatNum(totalOut)}</td>
+      <td colspan="2"></td>
+    </tr>`;
+
+  document.getElementById('printSignatures').style.display = 'none';
+  window.print();
+}
+
+function openInventoryReport() {
+  populateDatalist();
+  renderReportPreview();
+  inventoryReportModal.show();
+}
+
+function getFilteredReportProducts() {
+  const filterCat = document.getElementById('reportCategoryFilter').value;
+  return db.products
+    .filter(p => filterCat === 'all' || (p.category || '').trim() === filterCat)
+    .sort((a, b) => naturalCompareStrings(a.name, b.name));
+}
+
+function renderReportPreview() {
+  const rows = getFilteredReportProducts();
+  document.getElementById('inventoryReportBody').innerHTML = rows.length
+    ? rows.map(p => {
+      const { totalIn, totalOut } = getProductTotals(p);
+      return `
+      <tr>
+        <td>${escapeHtml(p.name)}</td>
+        <td>${escapeHtml(p.category || '-')}</td>
+        <td class="text-success fw-bold">+${formatNum(totalIn)}</td>
+        <td class="text-danger fw-bold">-${formatNum(totalOut)}</td>
+        <td class="fw-bold">${formatNum(p.stock)} ${escapeHtml(p.unit)}</td>
+      </tr>`;
+    }).join('')
+    : `<tr><td colspan="5" class="text-muted py-3">کالایی وجود ندارد.</td></tr>`;
+}
+
+function exportInventoryExcel() {
+  const filterCat = document.getElementById('reportCategoryFilter').value;
+  const rows = getFilteredReportProducts().map(p => {
+    const { totalIn, totalOut } = getProductTotals(p);
+    return {
+      'کد/بارکد': p.barcode,
+      'نام کالا': p.name,
+      'دسته‌بندی': p.category || '',
+      'مجموع ورودی (+)': totalIn,
+      'مجموع خروجی (-)': totalOut,
+      'موجودی فعلی': Number(p.stock) || 0,
+      'واحد': p.unit,
+      'نقطه سفارش': Number(p.minStock) || 0
+    };
+  });
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'موجودی و گردش');
+  XLSX.writeFile(wb, filterCat === 'all' ? 'Inventory_InOut_Report.xlsx' : `Inventory_${filterCat}.xlsx`);
+}
+
+function exportLogsExcel() {
+  if (!db.logs.length) {
+    showToast('تراکنشی برای خروجی وجود ندارد.', 'warning');
+    return;
+  }
+  const rows = db.logs.map((l, idx) => {
+    const isIn = l.type === 'in';
+    const prod = db.products.find(p => p.id === l.productId || p.name === l.name);
+    return {
+      'ردیف': idx + 1,
+      'تاریخ و ساعت': l.date,
+      'نوع تراکنش': isIn ? 'ورود به انبار' : 'خروج از انبار',
+      'کد کالا': l.barcode || prod?.barcode || '',
+      'نام کالا': l.name,
+      'تعداد ورود (+)': isIn ? Number(l.qty) : 0,
+      'تعداد خروج (-)': !isIn ? Number(l.qty) : 0,
+      'واحد': prod?.unit || 'عدد',
+      'توضیحات': l.desc || ''
+    };
+  });
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'ریز ورود و خروج');
+  XLSX.writeFile(wb, `Transactions_InOut_${Date.now()}.xlsx`);
+}
+
+function exportFullWorkbookExcel() {
+  const wb = XLSX.utils.book_new();
+
+  const prodRows = db.products.map(p => {
+    const { totalIn, totalOut } = getProductTotals(p);
+    return {
+      'کد/بارکد': p.barcode,
+      'نام کالا': p.name,
+      'دسته‌بندی': p.category || '',
+      'مجموع ورودی (+)': totalIn,
+      'مجموع خروجی (-)': totalOut,
+      'موجودی فعلی': Number(p.stock) || 0,
+      'واحد': p.unit,
+      'نقطه سفارش': Number(p.minStock) || 0
+    };
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(prodRows), 'موجودی کالاها');
+
+  const logRows = db.logs.map((l, idx) => {
+    const isIn = l.type === 'in';
+    const prod = db.products.find(p => p.id === l.productId || p.name === l.name);
+    return {
+      'ردیف': idx + 1,
+      'تاریخ': l.date,
+      'نوع': isIn ? 'ورود' : 'خروج',
+      'کد کالا': l.barcode || prod?.barcode || '',
+      'نام کالا': l.name,
+      'تعداد ورود (+)': isIn ? Number(l.qty) : 0,
+      'تعداد خروج (-)': !isIn ? Number(l.qty) : 0,
+      'واحد': prod?.unit || 'عدد',
+      'توضیحات': l.desc || ''
+    };
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(logRows), 'تاریخچه ورود و خروج');
+
+  XLSX.writeFile(wb, `Full_Warehouse_Report_${Date.now()}.xlsx`);
+}
+
+function exportInventoryCSV() {
+  const rows = getFilteredReportProducts();
+  const headers = ['کد/بارکد', 'نام کالا', 'دسته‌بندی', 'مجموع ورودی', 'مجموع خروجی', 'موجودی فعلی', 'واحد'];
+  const lines = [
+    headers.join(','),
+    ...rows.map(p => {
+      const { totalIn, totalOut } = getProductTotals(p);
+      return [p.barcode, p.name, p.category || '', totalIn, totalOut, p.stock, p.unit]
+        .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
+    })
+  ];
+  const blob = new Blob(['﻿' + lines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `inventory-inout-${Date.now()}.csv`;
+  link.click();
+}
+
+function printInventoryReport() {
+  const filterCat = document.getElementById('reportCategoryFilter').value;
+  const rows = getFilteredReportProducts();
+  document.getElementById('printTitle').innerText = 'گزارش موجودی و گردش انبار';
+  document.getElementById('printStoreName').innerText = db.settings.storeName || '';
+  document.getElementById('printPhone').innerText = db.settings.storePhone || '';
+  document.getElementById('printDate').innerText = new Date().toLocaleDateString('fa-IR');
+  document.getElementById('printId').innerText = 'INV-REP';
+  document.getElementById('printFooter').innerText = db.settings.printFooter || db.settings.storeAddr || '';
+  document.getElementById('printInfoBox').innerHTML = `دسته‌بندی: <strong>${escapeHtml(filterCat === 'all' ? 'همه کالاها' : filterCat)}</strong>`;
+
+  document.getElementById('printThead').innerHTML = `<tr><th>#</th><th>کالا</th><th>دسته</th><th>کل ورود (+)</th><th>کل خروج (-)</th><th>موجودی فعلی</th><th>واحد</th></tr>`;
+  document.getElementById('printTbody').innerHTML = rows.map((p, i) => {
+    const { totalIn, totalOut } = getProductTotals(p);
+    return `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${escapeHtml(p.name)}</td>
+      <td>${escapeHtml(p.category || '-')}</td>
+      <td class="print-in">${formatNum(totalIn)}</td>
+      <td class="print-out">${formatNum(totalOut)}</td>
+      <td class="fw-bold">${formatNum(p.stock)}</td>
+      <td>${escapeHtml(p.unit)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('printTfoot').innerHTML = '';
+  document.getElementById('printSignatures').style.display = 'none';
+  window.print();
+}
+
+// --- HAVALE (OUTGOING DISPATCH) ---
+function selectHavaleItem(val) {
+  const p = findProductByQuery(val);
+  if (!p) {
+    showToast('کالا یافت نشد.', 'danger');
+    return;
+  }
+  const existing = tempInvoiceItems.find(it => it.id === p.id);
+  if (existing) {
+    existing.count = Number(existing.count) + 1;
+  } else {
+    tempInvoiceItems.push({ id: p.id, count: 1 });
+  }
+  document.getElementById('havProdSearch').value = '';
+  document.getElementById('havSuggestions').style.display = 'none';
+  renderHavaleItems();
+}
+
+function renderHavaleItems() {
+  const tbody = document.getElementById('havItemsBody');
+  if (!tempInvoiceItems.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="text-muted py-3">هنوز کالایی به حواله اضافه نشده است.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = tempInvoiceItems.map((it, i) => {
+    const p = db.products.find(x => x.id === it.id);
+    if (!p) return '';
+    const overStock = Number(it.count) > Number(p.stock);
+    return `
+      <tr>
+        <td class="text-end px-2 fw-semibold">${escapeHtml(p.name)}</td>
+        <td><span class="badge-stock ${overStock ? 'bg-low-stock' : 'bg-ok-stock'}">${formatNum(p.stock)} ${escapeHtml(p.unit)}</span></td>
+        <td>
+          <input type="number" class="form-control form-control-sm text-center mx-auto ${overStock ? 'border-danger' : ''}" style="width:82px;" value="${it.count}" min="0.01" step="any" onchange="updateHavaleItem(${i}, this.value)">
+        </td>
+        <td>
+          <button type="button" class="btn btn-sm text-danger border-0" onclick="remHavaleItem(${i})"><i class="bi bi-trash"></i></button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function updateHavaleItem(idx, val) {
+  const num = Number(val);
+  if (!num || num <= 0) {
+    showToast('تعداد باید بزرگ‌تر از صفر باشد.', 'danger');
+    renderHavaleItems();
+    return;
+  }
+  tempInvoiceItems[idx].count = num;
+  renderHavaleItems();
+}
+
+function remHavaleItem(idx) {
+  tempInvoiceItems.splice(idx, 1);
+  renderHavaleItems();
+}
+
+function clearHavaleForm() {
+  tempInvoiceItems = [];
+  document.getElementById('havName').value = '';
+  document.getElementById('havPhone').value = '';
+  document.getElementById('havDest').value = '';
+  document.getElementById('havDriver').value = '';
+  document.getElementById('havDesc').value = '';
+  renderHavaleItems();
+}
+
+function exportCurrentHavaleExcel() {
+  if (!tempInvoiceItems.length) {
+    showToast('لیست اقلام حواله خالی است!', 'danger');
+    return;
+  }
+  const havNumber = getNextHavaleNumber();
+  const receiver = document.getElementById('havName').value.trim();
+  const dest = document.getElementById('havDest').value.trim();
+  const rows = tempInvoiceItems.map((it, idx) => {
+    const p = db.products.find(x => x.id === it.id);
+    return {
+      'شماره حواله': havNumber,
+      'ردیف': idx + 1,
+      'کد کالا': p?.barcode || '',
+      'نام کالا': p?.name || '',
+      'نوع عملیات': 'خروج (حواله)',
+      'تعداد خروج': Number(it.count),
+      'واحد': p?.unit || 'عدد',
+      'تحویل‌گیرنده': receiver,
+      'مقصد': dest
+    };
+  });
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'حواله خروج');
+  XLSX.writeFile(wb, `${havNumber}.xlsx`);
+}
+
+function submitAndPrintHavale() {
+  if (!tempInvoiceItems.length) {
+    showToast('لیست کالاهای حواله خالی است!', 'danger');
+    return;
+  }
+
+  for (const it of tempInvoiceItems) {
+    const p = db.products.find(x => x.id === it.id);
+    if (p && Number(p.stock) < Number(it.count)) {
+      showToast(`موجودی «${p.name}» کافی نیست! (موجودی: ${formatNum(p.stock)} ${p.unit})`, 'danger');
+      return;
+    }
+  }
+
+  const havNumber = getNextHavaleNumber();
+  const receiver = document.getElementById('havName').value.trim();
+  const receiverPhone = document.getElementById('havPhone').value.trim();
+  const dest = document.getElementById('havDest').value.trim();
+  const driver = document.getElementById('havDriver').value.trim();
+  const extraDesc = document.getElementById('havDesc').value.trim();
+  const nowStr = getNow();
+
+  const savedItems = [];
+  tempInvoiceItems.forEach((it, i) => {
+    const p = db.products.find(x => x.id === it.id);
+    if (!p) return;
+    const qty = Number(it.count) || 0;
+    p.stock = Number(p.stock) - qty;
+
+    savedItems.push({
+      barcode: p.barcode,
+      name: p.name,
+      qty,
+      unit: p.unit
+    });
+
+    db.logs.push({
+      id: Date.now() + i,
+      productId: p.id,
+      barcode: p.barcode,
+      name: p.name,
+      type: 'out',
+      qty,
+      date: nowStr,
+      desc: `حواله ${havNumber} • تحویل به ${receiver || dest || 'مشتری'}`
+    });
+  });
+
+  const havaleRecord = {
+    id: Date.now(),
+    number: havNumber,
+    date: nowStr,
+    receiver,
+    receiverPhone,
+    dest,
+    driver,
+    desc: extraDesc,
+    items: savedItems
+  };
+  db.havales.push(havaleRecord);
+
+  saveData();
+  renderHavalePrintView(havaleRecord);
+  clearHavaleForm();
+  document.getElementById('havCodeBadge').innerText = `شماره: ${getNextHavaleNumber()}`;
+  refreshAllViews();
+  showToast(`حواله ${havNumber} ثبت و از موجودی کسر شد.`, 'success');
+  window.print();
+}
+
+function renderHavalePrintView(rec) {
+  document.getElementById('printTitle').innerText = 'حواله خروج از انبار';
+  document.getElementById('printStoreName').innerText = db.settings.storeName || '';
+  document.getElementById('printPhone').innerText = db.settings.storePhone || '';
+  document.getElementById('printDate').innerText = rec.date;
+  document.getElementById('printId').innerText = rec.number;
+  document.getElementById('printFooter').innerText = db.settings.printFooter || db.settings.storeAddr || '';
+
+  document.getElementById('printInfoBox').innerHTML = `
+    <div class="row g-2 small">
+      <div class="col-6"><strong>تحویل‌گیرنده:</strong> ${escapeHtml(rec.receiver || '—')}</div>
+      <div class="col-6"><strong>تماس:</strong> ${escapeHtml(rec.receiverPhone || '—')}</div>
+      <div class="col-6"><strong>مقصد:</strong> ${escapeHtml(rec.dest || '—')}</div>
+      <div class="col-6"><strong>راننده / پلاک:</strong> ${escapeHtml(rec.driver || '—')}</div>
+      ${rec.desc ? `<div class="col-12"><strong>توضیحات:</strong> ${escapeHtml(rec.desc)}</div>` : ''}
+    </div>`;
+
+  document.getElementById('printThead').innerHTML = `
+    <tr><th>#</th><th>نوع</th><th>کد کالا</th><th>شرح کالا</th><th>تعداد خروجی</th><th>واحد</th></tr>`;
+  document.getElementById('printTbody').innerHTML = rec.items.map((it, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td class="print-out">خروج</td>
+      <td>${escapeHtml(it.barcode)}</td>
+      <td>${escapeHtml(it.name)}</td>
+      <td class="fw-bold">${formatNum(it.qty)}</td>
+      <td>${escapeHtml(it.unit)}</td>
+    </tr>`).join('');
+  document.getElementById('printTfoot').innerHTML = '';
+  document.getElementById('printIssuerTitle').innerText = db.settings.managerName
+    ? `مهر و امضا صادرکننده (${db.settings.managerName})`
+    : 'مهر و امضا صادرکننده';
+  document.getElementById('printSignTitle').innerText = 'امضا تحویل‌گیرنده';
+  document.getElementById('printSignatures').style.display = 'flex';
+}
+
+function openHavaleHistory() {
+  const body = document.getElementById('havaleHistoryBody');
+  const list = (db.havales || []).slice().reverse();
+  if (!list.length) {
+    body.innerHTML = `<div class="text-center text-muted py-4">هنوز حواله‌ای ثبت نشده است.</div>`;
+  } else {
+    body.innerHTML = list.map(h => `
+      <div class="card-custom p-3 mb-2">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <span class="fw-bold text-danger">${escapeHtml(h.number)}</span>
+            <span class="small text-muted me-2">${escapeHtml(h.date)}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="reprintHavale(${h.id})">
+            <i class="bi bi-printer ms-1"></i> چاپ مجدد
+          </button>
+        </div>
+        <div class="small text-muted mb-2">
+          تحویل‌گیرنده: <strong>${escapeHtml(h.receiver || '—')}</strong> • مقصد: <strong>${escapeHtml(h.dest || '—')}</strong>
+        </div>
+        <div class="small">
+          ${h.items.map(it => `<span class="badge bg-secondary bg-opacity-10 text-body border ms-1 mb-1">${escapeHtml(it.name)}: ${formatNum(it.qty)} ${escapeHtml(it.unit)}</span>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+  havaleHistoryModal.show();
+}
+
+function reprintHavale(id) {
+  const rec = (db.havales || []).find(h => h.id === id);
+  if (!rec) return;
+  havaleHistoryModal.hide();
+  renderHavalePrintView(rec);
+  setTimeout(() => window.print(), 250);
+}
+
+// --- FILES & BARCODE ---
+function handleImageUpload(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.src = e.target.result;
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxWidth = 180;
+      const scale = Math.min(1, maxWidth / img.width);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      document.getElementById('newProdImgBase64').value = dataUrl;
+      const preview = document.getElementById('newProdImg');
+      preview.src = dataUrl;
+      preview.style.display = 'block';
+    };
+  };
+  reader.readAsDataURL(file);
+}
+
+function backupData() {
+  const payload = JSON.stringify({ ...db, exportedAt: new Date().toISOString() }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `inventory-backup-${Date.now()}.json`;
+  a.click();
+}
+
+function restoreData(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (Array.isArray(parsed.products)) {
+        db = {
+          products: parsed.products,
+          logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          havales: Array.isArray(parsed.havales) ? parsed.havales : [],
+          settings: { ...DEFAULT_SETTINGS, ...db.settings, ...(parsed.settings || {}) }
+        };
+        saveData();
+        applyAppearance();
+        updateHeaderInfo();
+        refreshAllViews();
+        showToast('اطلاعات با موفقیت بازگردانی شد.', 'success');
+      } else {
+        showToast('ساختار فایل پشتیبان معتبر نیست.', 'danger');
+      }
+    } catch {
+      showToast('خطا در خواندن فایل پشتیبان.', 'danger');
+    }
+    input.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function clearAllData() {
+  if (!confirm('هشدار: تمام کالاها، تراکنش‌ها، حواله‌ها و تنظیمات پاک خواهند شد. ادامه می‌دهید؟')) return;
+  localStorage.removeItem(STORAGE_KEYS.products);
+  localStorage.removeItem(STORAGE_KEYS.logs);
+  localStorage.removeItem(STORAGE_KEYS.havales);
+  localStorage.removeItem(STORAGE_KEYS.settings);
+  location.reload();
+}
+
+async function openScanner(mode) {
+  scanModal.show();
+  setTimeout(async () => {
+    try {
+      if (scanner && scanner.isScanning) {
+        await scanner.stop();
+        await scanner.clear();
+      }
+      scanner = new Html5Qrcode('reader');
+      await scanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 240, height: 160 } },
+        decodedText => {
+          stopScanner();
+          scanModal.hide();
+          if (mode === 'dashboard') {
+            document.getElementById('dashBarcode').value = decodedText;
+            findProductForDash(decodedText);
+          } else if (mode === 'hav') {
+            selectHavaleItem(decodedText);
+          } else if (mode === 'newProd') {
+            document.getElementById('newProdBarcode').value = decodedText;
+          }
+        }
+      );
+    } catch {
+      showToast('دسترسی به دوربین امکان‌پذیر نشد یا پشتیبانی نمی‌شود.', 'warning');
+    }
+  }, 350);
+}
+
+function stopScanner() {
+  if (scanner && scanner.isScanning) {
+    scanner.stop().then(() => scanner.clear()).catch(() => {});
+  }
+}
+
+scanModalEl.addEventListener('hidden.bs.modal', stopScanner);
+
+function refreshAllViews() {
+  renderDashboardStatsAndLowStock();
+  renderLogs();
+  renderCategoryTabs();
+  renderProducts(activeCategory);
+  populateDatalist();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyAppearance();
+  updateHeaderInfo();
+  refreshAllViews();
+  renderHavaleItems();
+  document.getElementById('havCodeBadge').innerText = `شماره: ${getNextHavaleNumber()}`;
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.input-group') && !e.target.closest('.suggestion-box')) {
+      document.querySelectorAll('.suggestion-box').forEach(el => { el.style.display = 'none'; });
+    }
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+});
+</script>
+</body>
+</html>
