@@ -490,17 +490,18 @@ body.compact-mode .stat-box { padding: 8px 6px; }
   right: 14px;
   max-width: 540px;
   margin: 0 auto;
-  background: var(--nav-bg);
+  background: linear-gradient(135deg, var(--primary-soft), var(--nav-bg));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  box-shadow: var(--glass-specular);
+  box-shadow: var(--glass-specular), 0 0 0 1px var(--primary-soft);
   display: flex;
   justify-content: space-around;
   padding: 7px 8px;
   z-index: 999;
   border-radius: 26px;
-  border: 1px solid var(--glass-edge);
+  border: 1px solid var(--primary);
   transform: translateZ(0);
+  transition: var(--transition);
 }
 .nav-item-c {
   text-align: center;
@@ -1477,7 +1478,7 @@ function applyAppearance(cfg = db.settings) {
     }
   }
   if (metaColor) {
-    metaColor.setAttribute('content', mode === 'dark' ? '#090e1a' : ACCENT_META[accent].hex);
+    metaColor.setAttribute('content', ACCENT_META[accent].hex);
   }
 }
 
@@ -2761,25 +2762,45 @@ async function openScanner(mode) {
   if (manualInput) manualInput.value = '';
 
   if (!window.Html5Qrcode) {
-    showToast('اسکنر بارکد در دسترس نیست.', 'warning');
+    showToast('اسکنر بارکد در دسترس نیست. از ورود دستی استفاده کنید.', 'warning');
+    safeGetModal('scanModal')?.show();
     return;
   }
+
+  const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!isSecure || !navigator.mediaDevices?.getUserMedia) {
+    showToast('دوربین مرورگر فقط در HTTPS یا localhost فعال است. از ورود دستی استفاده کنید.', 'warning');
+    safeGetModal('scanModal')?.show();
+    return;
+  }
+
   safeGetModal('scanModal')?.show();
   setTimeout(async () => {
     try {
-      const mainCamId = await pickMainRearCameraId();
-      await startScannerWithCamera(mainCamId);
-      if (mainCamId && availableCameras.length <= 1) {
-        await pickMainRearCameraId();
+      // Request permission first so enumerateDevices returns real camera labels
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      stream.getTracks().forEach(t => t.stop());
+
+      let mainCamId = await pickMainRearCameraId();
+      if (!mainCamId && typeof Html5Qrcode.getCameras === 'function') {
+        const cams = await Html5Qrcode.getCameras();
+        if (cams && cams.length) {
+          availableCameras = cams.map(c => ({ deviceId: c.id, label: c.label }));
+          const sorted = [...availableCameras].sort((a, b) => scoreRearCameraLabel(b.label) - scoreRearCameraLabel(a.label));
+          mainCamId = sorted[0].deviceId;
+        }
       }
-    } catch {
+      await startScannerWithCamera(mainCamId);
+    } catch (err) {
       try {
         await startScannerWithCamera(null);
       } catch {
-        showToast('دسترسی به دوربین امکان‌پذیر نشد یا پشتیبانی نمی‌شود.', 'warning');
+        const labelEl = document.getElementById('scannerLensLabel');
+        if (labelEl) labelEl.innerText = 'دوربین در دسترس نیست';
+        showToast('دسترسی به دوربین رد شد یا در این محیط مسدود است. می‌توانید کد را دستی وارد کنید.', 'warning');
       }
     }
-  }, 300);
+  }, 320);
 }
 
 async function switchScannerCamera(deviceId) {
@@ -2856,4 +2877,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </body>
-</html>
+                                                              </html>
